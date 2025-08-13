@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sam's Minimal Gray World</title>
+    <meta name="description"
+        content="A minimal, accessible dark theme homepage where anime meets bioinformatics — subtle motion, clean typography, and thoughtful words.">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#2c2c2c">
+    <meta property="og:title" content="Sam's Minimal Gray World">
+    <meta property="og:description" content="Anime meets bioinformatics in a calm, minimal gray space.">
+    <meta name="twitter:card" content="summary">
+    <style>
+        /* Base and accessibility */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #2c2c2c;
+            --text: #bdbdbd;
+            --heading: #e0e0e0;
+            --muted: #9a9a9a;
+            --link: #9ca3af;
+            /* slightly brighter for contrast */
+            --link-border: #666;
+            --link-hover: #ffffff;
+            --focus: #b3d4fc;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
+                "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            line-height: 1.7;
+            text-rendering: optimizeLegibility;
+        }
+
+        .container {
+            max-width: 72ch;
+            padding: 2rem;
+            margin-inline: auto;
+        }
+
+        h1,
+        h2 {
+            color: var(--heading);
+            margin-block: 0 0.5rem;
+        }
+
+        h1 {
+            font-size: clamp(1.9rem, 2.2vw + 1rem, 3rem);
+            letter-spacing: 0.2px;
+        }
+
+        h2 {
+            font-size: clamp(1.2rem, 1vw + 1rem, 1.6rem);
+        }
+
+        p {
+            margin: 0 0 1.1rem;
+        }
+
+        /* Links and focus states */
+        a {
+            color: var(--link);
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+            text-decoration-color: var(--link-border);
+            transition: color .2s ease, text-decoration-color .2s ease;
+        }
+
+        a:hover {
+            color: var(--link-hover);
+            text-decoration-color: currentColor;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        [tabindex]:focus-visible {
+            outline: 2px solid var(--focus);
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
+
+        /* Subtle motion with reduced-motion support */
+        .fade-in {
+            opacity: 0;
+            animation: fade 900ms ease forwards;
+            will-change: opacity;
+        }
+
+        .delay-1 {
+            animation-delay: .2s;
+        }
+
+        .delay-2 {
+            animation-delay: .4s;
+        }
+
+        .delay-3 {
+            animation-delay: .8s;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        p.hover-shift {
+            transition: transform .2s ease, color .2s ease;
+        }
+
+        p.hover-shift:hover {
+            transform: translateX(4px);
+            color: #f0f0f0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .fade-in,
+            .delay-1,
+            .delay-2,
+            .delay-3 {
+                animation: none !important;
+                opacity: 1 !important;
+            }
+
+            p.hover-shift {
+                transition: none;
+            }
+
+            p.hover-shift:hover {
+                transform: none;
+            }
+        }
+
+        /* Keyboard-friendly skip link */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+
+        .skip-link:focus {
+            left: 1rem;
+            top: 1rem;
+            width: auto;
+            height: auto;
+            padding: .5rem .75rem;
+            background: #fff;
+            color: #000;
+            z-index: 1000;
+            border-radius: .25rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .4);
+        }
+
+        /* Subtle header hover */
+        h1:hover,
+        h2:hover {
+            color: #ffffff;
+            transition: color .25s ease;
+        }
+
+        /* Support narrow screens */
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.25rem;
+            }
+        }
+
+        /* Centered header and GIF (no frame, keep natural size) */
+        .site-header {
+            text-align: center;
+            display: grid;
+            justify-items: center;
+            row-gap: 1rem;
+            padding-top: clamp(1.5rem, 3vw, 3rem);
+        }
+
+        .site-header figure {
+            margin: 0;
+        }
+
+        .site-header img {
+            display: block;
+            height: auto;
+            max-width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="container site-header">
+        <figure class="fade-in">
+            <img src="shiroko-dance.gif" alt="Shiroko dancing" loading="lazy" />
+        </figure>
+        <h1 class="fade-in">Sam's Gray Little Corner</h1>
+    </header>
+
+    <main id="main-content" class="container">
+        <section aria-labelledby="anime-bio">
+            <h2 id="anime-bio" class="fade-in delay-1">hi there!</h2>
+            <p class="fade-in delay-2 hover-shift">
+                I like anime for the same reason I like bioinformatics: intricate worlds hidden beneath the surface.
+                In one, characters have arcs of staggering emotional depth; in the other, genes have narratives written
+                in the
+                script of life itself.
+                Both require patience to decode, and both reward you with stories you didn’t expect.
+            </p>
+
+            <p class="fade-in delay-3 hover-shift">
+                This page is just a little
+                <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>
+                demo. Nothing fancy — just a whisper of gray, a few soft transitions, and a place to store words that
+                matter to me.
+            </p>
+        </section>
+    </main>
+</body>
+
+</html>
